@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+# Never commit keypairs (the devnet demo writes a throwaway fee payer here).
+.devnet-fee-payer.json
+*keypair*.json
+id.json
