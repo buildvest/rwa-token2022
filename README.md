@@ -20,7 +20,7 @@ markets — proven first in Nigeria through BuildVest.**
 | 🧪 **BuildVest sandbox** | https://sandbox234.buildvest.net |
 | 🎥 **Token-rail walkthrough (Loom)** | https://www.loom.com/share/fbbdbdd7c1464dce837f7b227e55ae6a |
 | 💵 **Circle integration map** | [docs/CIRCLE.md](docs/CIRCLE.md) |
-| 🔗 **Networks** | Solana **devnet** (USDC + Token-2022) · Arc **testnet** (EURC, feature-flagged) |
+| 🔗 **Networks** | Solana **devnet** (USDC + Token-2022) · Arc **testnet** (EURC, live in sandbox) |
 | 🟣 **Arc testnet evidence** | Circle wallet [`0x7451…0f9b`](https://explorer.testnet.arc.io/address/0x7451377b0a53d36004f0b522acd697407d6d0f9b) · funding tx [`0x71e4…13a5`](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5) |
 
 ---
@@ -121,7 +121,7 @@ and withdrawal settlement. Full detail, flows and security properties:
 | **Wallets** (developer-controlled) | One custodial wallet per investor, created at KYC approval; no seed phrases | Live on `SOL-DEVNET`; first `ARC-TESTNET` wallet provisioned and funded ([tx](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5)) | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) |
 | **Gas Station** | Investors never hold SOL or pay gas; `SCA` wallets on Arc so gas is sponsored there too | Live (Solana); Arc testnet policy enabled | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) (`sendUsdc`, `createWallet`) |
 | **Webhooks** | ECDSA-verified `transactions.inbound` / `outbound` notifications credit deposits and settle withdrawals | Live | [`src/circle/circle-webhook-verifier.ts`](src/circle/circle-webhook-verifier.ts) |
-| **EURC on Arc** | Second stablecoin wallet per investor; contract-pinned crediting; Arc explorer links | Built, flag off | [`src/circle/inbound-credit-policy.ts`](src/circle/inbound-credit-policy.ts), [`src/circle/arc-explorer.ts`](src/circle/arc-explorer.ts) |
+| **EURC on Arc** | Second stablecoin wallet per investor; contract-pinned crediting; Arc explorer links | Live on Arc testnet (sandbox): 20 EURC deposit credited ([tx](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5)) | [`src/circle/inbound-credit-policy.ts`](src/circle/inbound-credit-policy.ts), [`src/circle/arc-explorer.ts`](src/circle/arc-explorer.ts) |
 | **CCTP V2** | Treasury USDC Solana → Arc, in batches | Planned | [docs/CIRCLE.md §4](docs/CIRCLE.md#4-arc-and-the-planned-circle-roadmap) |
 
 The production originals of the same code (NestJS service, webhook service and
@@ -238,10 +238,10 @@ different RPC endpoint.
 
 | Milestone | What exists at completion | Circle product | Target | Success metric |
 |---|---|---|---|---|
-| M1 — EURC on Arc testnet | EURC flag on in sandbox; investors provisioned with `SCA` EURC wallets on `ARC-TESTNET`; deposits credited end-to-end | Wallets, Gas Station, EURC | Q1 2027 | 100% of test deposits credited exactly once; zero gas paid by investors |
-| M2 — CCTP V2 treasury bridge | Batched treasury USDC transfers Solana → Arc with reconciliation | CCTP V2, USDC | Q2 2027 | Bridged balances reconcile to the ledger with zero unexplained drift |
-| M3 — USDC ↔ EURC and EURC raises | Investor swaps against platform treasury; assets can raise in EURC with EURC escrow | EURC, Wallets (Arc) | Q3 2027 | First EURC-denominated asset raise completed on testnet |
-| M4 — Audit and Arc mainnet | External security review of custody and Circle flows; mainnet Gas Station policy with spend limits; Arc mainnet launch | Wallets, Gas Station, USDC, EURC | Q4 2027 | Audit findings resolved; first mainnet deposits on Arc |
+| M1 — EURC on Arc testnet | EURC flag on in sandbox; investors provisioned with `SCA` EURC wallets on `ARC-TESTNET`; deposits credited end-to-end | Wallets, Gas Station, EURC | ✅ **Done — Dec 2026** | First `SCA` wallet provisioned; 20 EURC faucet deposit credited to the investor's EURC balance ([tx](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5)) |
+| M2 — CCTP V2 treasury bridge | Batched treasury USDC transfers Solana → Arc with reconciliation | CCTP V2, USDC | Q1–Q2 2027 | Bridged balances reconcile to the ledger with zero unexplained drift |
+| M3 — USDC ↔ EURC and EURC raises | Investor swaps against platform treasury; assets can raise in EURC with EURC escrow | EURC, Wallets (Arc) | Q1–Q2 2027 (parallel with M2) | First EURC-denominated asset raise completed on testnet |
+| M4 — Audit and Arc mainnet | External security review of custody and Circle flows; mainnet Gas Station policy with spend limits; Arc mainnet launch | Wallets, Gas Station, USDC, EURC | Q3 2027 | Audit findings resolved; first mainnet deposits on Arc |
 
 Targets are planning estimates and depend on regulatory approval in Nigeria.
 
