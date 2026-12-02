@@ -7,3 +7,4 @@ export * from './signing/local-keypair-signer';
 export * from './utils/solana-address';
 export * from './utils/ata-recovery';
 export * from './utils/rent-batch';
+export * from './circle';
