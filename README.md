@@ -119,7 +119,7 @@ and withdrawal settlement. Full detail, flows and security properties:
 |---|---|---|---|
 | **USDC** | Investor cash balances, deposits, withdrawals, per-asset escrow | Live on Solana devnet | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts), [`src/circle/inbound-credit-policy.ts`](src/circle/inbound-credit-policy.ts) |
 | **Wallets** (developer-controlled) | One custodial wallet per investor, created at KYC approval; no seed phrases | Live on `SOL-DEVNET`; first `ARC-TESTNET` wallet provisioned and funded ([tx](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5)) | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) |
-| **Gas Station** (paymaster) | Investors never hold SOL or pay gas; `SCA` wallets on Arc so gas is sponsored there too | Live (Solana); Arc testnet policy enabled | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) (`sendUsdc`, `createWallet`) |
+| **Gas Station** | Investors never hold SOL or pay gas; `SCA` wallets on Arc so gas is sponsored there too | Live (Solana); Arc testnet policy enabled | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) (`sendUsdc`, `createWallet`) |
 | **Webhooks** | ECDSA-verified `transactions.inbound` / `outbound` notifications credit deposits and settle withdrawals | Live | [`src/circle/circle-webhook-verifier.ts`](src/circle/circle-webhook-verifier.ts) |
 | **EURC on Arc** | Second stablecoin wallet per investor; contract-pinned crediting; Arc explorer links | Built, flag off | [`src/circle/inbound-credit-policy.ts`](src/circle/inbound-credit-policy.ts), [`src/circle/arc-explorer.ts`](src/circle/arc-explorer.ts) |
 | **CCTP V2** | Treasury USDC Solana → Arc, in batches | Planned | [docs/CIRCLE.md §4](docs/CIRCLE.md#4-arc-and-the-planned-circle-roadmap) |
@@ -256,7 +256,7 @@ Targets are planning estimates and depend on regulatory approval in Nigeria.
 | Prisma schema, environment config, deployment | Private infrastructure. |
 | Regulatory filings and internal design-doc sections on custody threat models | Confidential. |
 
-## Status (honest version)
+## Status
 
 - **Testnets only.** Solana devnet and Arc testnet. Mainnet is gated on an
   external security review of key custody.
