@@ -25,22 +25,38 @@ markets — proven first in Nigeria through BuildVest.**
 
 ---
 
-## Vest Thesis and BuildVest
+## What Vest Thesis is
 
 **Vest Thesis Inc.** is a US fintech infrastructure company. It builds the
 developer-first APIs and white-label technology that let locally licensed
 operators create, run and administer digital investment businesses backed by
-real-world assets in emerging markets. Vest Thesis is infrastructure — not a
-broker, fund manager, custodian, exchange or issuer.
+real-world assets in emerging markets — investor onboarding, asset records and
+double-entry ledgering, a stablecoin layer built on Circle (USDC, Wallets, Gas
+Station, EURC on Arc) and on-chain asset tokens.
 
-**BuildVest (Nigeria)** is the first operating subsidiary and the first
-implementation of the Vest Thesis stack: a first-party operator that is the
-live proving ground for the platform. BuildVest lets investors buy fractional,
-on-chain ownership of African alternative assets — Lagos real estate,
-infrastructure and fixed-income instruments — funded in NGN or USDC.
+Vest Thesis is infrastructure — not a broker, fund manager, custodian, exchange
+or issuer. Regulated investment activity is conducted by locally authorised
+operators under their own permissions.
 
 > **Vest Thesis builds the infrastructure. Local operators run the investment
 > businesses. BuildVest is where we prove it.**
+
+## What BuildVest is
+
+**BuildVest (Nigeria)** is the first operating subsidiary and the first
+implementation and market of the Vest Thesis stack — a first-party operator
+that is the live proving ground for the platform.
+
+BuildVest lets investors buy fractional, on-chain ownership of **African
+alternative assets** — Lagos real estate, infrastructure and fixed-income
+instruments — funded in NGN or USDC.
+
+For a global investor these are genuinely *exotic* assets: high-yield,
+historically reachable only through local relationships, large ticket sizes,
+opaque registries and slow transfer. BuildVest turns each asset into its own
+Token-2022 mint, so ownership is a public, verifiable on-chain register, while
+the investor experience stays as simple as a fintech app: Circle-custodied USDC
+wallets, no seed phrases, no SOL and no gas.
 
 ```mermaid
 flowchart TB
