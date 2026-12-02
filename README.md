@@ -21,6 +21,7 @@ markets — proven first in Nigeria through BuildVest.**
 | 🎥 **Token-rail walkthrough (Loom)** | https://www.loom.com/share/fbbdbdd7c1464dce837f7b227e55ae6a |
 | 💵 **Circle integration map** | [docs/CIRCLE.md](docs/CIRCLE.md) |
 | 🔗 **Networks** | Solana **devnet** (USDC + Token-2022) · Arc **testnet** (EURC, feature-flagged) |
+| 🟣 **Arc testnet evidence** | Circle wallet [`0x7451…0f9b`](https://explorer.testnet.arc.io/address/0x7451377b0a53d36004f0b522acd697407d6d0f9b) · funding tx [`0x71e4…13a5`](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5) |
 
 ---
 
@@ -101,7 +102,7 @@ and withdrawal settlement. Full detail, flows and security properties:
 | Circle product | What BuildVest uses it for | Status | Code |
 |---|---|---|---|
 | **USDC** | Investor cash balances, deposits, withdrawals, per-asset escrow | Live on Solana devnet | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts), [`src/circle/inbound-credit-policy.ts`](src/circle/inbound-credit-policy.ts) |
-| **Wallets** (developer-controlled) | One custodial wallet per investor, created at KYC approval; no seed phrases | Live on `SOL-DEVNET`; built for `ARC-TESTNET` | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) |
+| **Wallets** (developer-controlled) | One custodial wallet per investor, created at KYC approval; no seed phrases | Live on `SOL-DEVNET`; first `ARC-TESTNET` wallet provisioned and funded ([tx](https://explorer.testnet.arc.io/tx/0x71e48e9a0fa6d99353ea77ae33533a671c6e1f3a88d62dab39a560ad43c813a5)) | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) |
 | **Gas Station** (paymaster) | Investors never hold SOL or pay gas; `SCA` wallets on Arc so gas is sponsored there too | Live (Solana); Arc testnet policy enabled | [`src/circle/circle-w3s.provider.ts`](src/circle/circle-w3s.provider.ts) (`sendUsdc`, `createWallet`) |
 | **Webhooks** | ECDSA-verified `transactions.inbound` / `outbound` notifications credit deposits and settle withdrawals | Live | [`src/circle/circle-webhook-verifier.ts`](src/circle/circle-webhook-verifier.ts) |
 | **EURC on Arc** | Second stablecoin wallet per investor; contract-pinned crediting; Arc explorer links | Built, flag off | [`src/circle/inbound-credit-policy.ts`](src/circle/inbound-credit-policy.ts), [`src/circle/arc-explorer.ts`](src/circle/arc-explorer.ts) |
