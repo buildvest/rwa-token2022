@@ -10,7 +10,7 @@ markets — proven first in Nigeria through BuildVest.**
 > safe to publish: the **Circle stablecoin layer** (USDC wallets, Gas Station,
 > webhooks, EURC on Arc) and the **Solana Token-2022 asset-token rail** —
 > runnable and tested where they stand alone, plus read-only extracts of the
-> production services. **Grant reviewers can request access to the private
+> production services. **Regulatory/Grant/VC reviewers can request access to the private
 > repositories** — see [Requesting access](#requesting-access).
 
 | | |
