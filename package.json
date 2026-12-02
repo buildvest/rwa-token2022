@@ -2,7 +2,7 @@
   "name": "@buildvest/rwa-token2022",
   "version": "0.1.0",
   "private": true,
-  "description": "BuildVest's Solana Token-2022 asset-token rail: permissioned, fixed-supply, closable RWA mints (public showcase extract).",
+  "description": "Vest Thesis / BuildVest public showcase: Circle stablecoin layer (USDC wallets, Gas Station, webhooks, EURC on Arc) and the Solana Token-2022 RWA asset-token rail.",
   "license": "UNLICENSED",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

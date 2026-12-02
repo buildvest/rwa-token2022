@@ -3,6 +3,7 @@ dist/
 coverage/
 .env
 .env.*
+!.env.example
 # Never commit keypairs (the devnet demo writes a throwaway fee payer here).
 .devnet-fee-payer.json
 *keypair*.json

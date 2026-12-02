@@ -10,6 +10,23 @@ rewording of one reference to an internal engineering-rules file.
 The runnable, tested core of the same rail lives in `../src` — the provider in
 `src/live-solana.provider.ts` is the same on-chain code these services call.
 
+## Circle stablecoin layer — `circle/`
+
+Copied from BuildVest's private backend and investor app. The runnable, tested
+equivalents are in `../src/circle`; the integration map is in
+[`../docs/CIRCLE.md`](../docs/CIRCLE.md). The only edits are the header
+comments, trimming the provider interface to its Circle contracts, and eliding
+ledger posting / AML / notification code from the inbound-crediting extract.
+
+| File | What to look at |
+|---|---|
+| `backend/circle-w3s.provider.ts` | Developer-controlled wallets: single-use entity-secret ciphertext, `EOA` wallets on Solana and `SCA` wallets on Arc, contract-pinned balances, gasless USDC transfer via Gas Station. |
+| `backend/wallet-provider.interface.ts` | The `CircleProviderInterface` contract the platform codes against. |
+| `backend/mock-circle.provider.ts` | Provider used in CI and when Circle is switched off. |
+| `backend/circle-webhook.service.ts` (+ spec) | ECDSA P-256 verification of Circle v2 webhooks, public keys cached per key id; tests use a real key pair. |
+| `backend/circle-inbound.extract.ts` | `handleCircleWebhook`, `creditCircleInboundDeposit` and `rejectNonEurcToken`: notification dedupe, terminal-state gate, USDC / pinned-EURC token checks, per-transaction idempotency, ledger-precision refusal. |
+| `frontend/arc-explorer.ts` (+ test) | Arc explorer links in the investor app; testnet unless the wallet's chain is mainnet `ARC`. |
+
 ## Backend (NestJS) — `src/modules/tokenization/`
 
 | File | What to look at |
